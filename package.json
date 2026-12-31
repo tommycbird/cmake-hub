@@ -1,0 +1,53 @@
+{
+  "name": "cmake-hub",
+  "displayName": "CMake Hub",
+  "description": "Full-page CMake configure/build hub with separate logs, plus Catch2 run buttons.",
+  "publisher": "tommycbird",
+  "version": "0.2.0",
+  "license": "UNLICENSED",
+  "repository": { "type": "git", "url": "https://github.com/tommycbird/cmake-hub" },
+  "engines": { "vscode": "^1.95.0" },
+  "main": "./extension.js",
+  "extensionKind": ["workspace"],
+  "activationEvents": ["workspaceContains:CMakeLists.txt"],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [{ "id": "cmakeHub", "title": "CMake", "icon": "anvil.svg" }]
+    },
+    "views": {
+      "cmakeHub": [{ "id": "cmakeHub.launch", "name": "CMake" }]
+    },
+    "viewsWelcome": [
+      { "view": "cmakeHub.launch", "contents": "[Open CMake Hub](command:cmakeHub.show)" }
+    ],
+    "commands": [
+      { "command": "cmakeHub.show", "title": "CMake Hub: Open", "icon": "$(tools)" },
+      { "command": "cmakeHub.configure", "title": "CMake Hub: Reload CMake" },
+      { "command": "cmakeHub.wipeCache", "title": "CMake Hub: Wipe Cache and Reconfigure" },
+      { "command": "cmakeHub.build", "title": "CMake Hub: Build Selected Target" },
+      { "command": "cmakeHub.buildAll", "title": "CMake Hub: Build All" },
+      { "command": "cmakeHub.stop", "title": "CMake Hub: Stop" },
+      { "command": "cmakeHub.runTest", "title": "Run Test" },
+      { "command": "cmakeHub.runFile", "title": "Run All Tests in File", "icon": "$(run-all)" },
+      { "command": "cmakeHub.runSubset", "title": "Run Some Tests in File…", "icon": "$(checklist)" },
+      { "command": "cmakeHub.rerunFailed", "title": "CMake Hub: Rerun Failed Tests" }
+    ],
+    "menus": {
+      "commandPalette": [{ "command": "cmakeHub.runTest", "when": "false" }],
+      "editor/title": [
+        { "command": "cmakeHub.runFile", "when": "cmakeHub.testFile", "group": "navigation@1" },
+        { "command": "cmakeHub.runSubset", "when": "cmakeHub.testFile", "group": "navigation@2" }
+      ]
+    },
+    "keybindings": [
+      { "command": "cmakeHub.build", "key": "ctrl+f9" },
+      { "command": "cmakeHub.runFile", "key": "ctrl+shift+f10", "when": "cmakeHub.testFile" }
+    ],
+    "configuration": {
+      "title": "CMake Hub",
+      "properties": {
+        "cmakeHub.testJobs": { "type": "integer", "default": 1, "minimum": 1, "description": "Parallel CTest jobs when running several tests." }
+      }
+    }
+  }
+}
